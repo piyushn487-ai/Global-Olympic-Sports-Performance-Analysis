@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>OlympicsAnalytics | Global Sports Performance Analysis</title>
+
+  <!-- Favicons -->
+  <link href="static/assets/img/favicon.png" rel="icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="static/assets/css/main.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --olympic-navy: #0f172a;
+      --olympic-teal: #0f766e;
+      --olympic-gold: #eab308;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .header {
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      padding: 15px 0;
+    }
+    .hero-olympic {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #ffffff;
+      padding: 140px 0 90px 0;
+      text-align: center;
+    }
+    .olympic-rings {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .ring {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .btn-gold {
+      background-color: var(--olympic-gold);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .btn-gold:hover {
+      background-color: #ca8a04;
+      color: #0f172a;
+    }
+    .badge-pill {
+      background-color: #fef08a;
+      color: #854d0e;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .stat-banner {
+      background-color: var(--olympic-navy);
+      color: #ffffff;
+      padding: 50px 0;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--olympic-gold);
+    }
+    .insight-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      height: 100%;
+      border-top: 4px solid var(--olympic-teal);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+    .tableau-wrapper {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      overflow-x: auto;
+    }
+    footer.olympic-footer {
+      background-color: var(--olympic-navy);
+      color: #cbd5e1;
+      padding: 35px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      <a href="#hero" class="logo d-flex align-items-center me-auto text-decoration-none">
+        <i class="bi bi-trophy-fill text-warning fs-3 me-2"></i>
+        <h1 class="sitename text-white m-0 fs-4 fw-bold">OlympicsAnalytics</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#insights">Insights</a></li>
+          <li><a href="#dashboard1">Dashboard 1</a></li>
+          <li><a href="#dashboard2">Dashboard 2</a></li>
+          <li><a href="#story">Story</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-olympic">
+      <div class="container">
+        <div class="olympic-rings">
+          <span class="ring" style="background:#3b82f6;"></span>
+          <span class="ring" style="background:#eab308;"></span>
+          <span class="ring" style="background:#64748b;"></span>
+          <span class="ring" style="background:#22c55e;"></span>
+          <span class="ring" style="background:#ef4444;"></span>
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Global Sports Performance <span style="color:#eab308;">Analytics Dashboard</span></h1>
+        <p class="lead mx-auto mb-4" style="max-width: 720px; color: #cbd5e1;">
+          Explore Olympic history — medal counts, athlete efficiency, host nation impact, and regional trends across nations and sports.
+        </p>
+        <a href="#dashboard1" class="btn-gold">Explore Dashboards</a>
+      </div>
+    </section>
+
+    <!-- About Project Section -->
+    <section id="about" class="py-5 bg-white">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <span class="badge-pill">About The Project</span>
+          <h2 class="fw-bold">Olympic Games Performance Analytics</h2>
+          <p class="text-muted mx-auto" style="max-width: 700px;">
+            This project analyses Olympic Games datasets to uncover patterns in athlete performance, medal distributions, regional dominance, and sport-specific efficiency using interactive Tableau visualizations.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="insight-card">
+              <i class="bi bi-bar-chart-fill fs-2 text-primary mb-3 d-block"></i>
+              <h5 class="fw-bold">Comprehensive Data</h5>
+              <p class="text-muted mb-0">Integrated multi-table datasets covering historical Games summaries, athlete records, medal counts, and country rankings.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="insight-card">
+              <i class="bi bi-globe2 fs-2 text-success mb-3 d-block"></i>
+              <h5 class="fw-bold">Global & Regional Coverage</h5>
+              <p class="text-muted mb-0">Compare performance across 60 nations and multiple geographic regions to evaluate overall efficiency and host advantage.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="insight-card">
+              <i class="bi bi-award-fill fs-2 text-warning mb-3 d-block"></i>
+              <h5 class="fw-bold">Medal Intelligence</h5>
+              <p class="text-muted mb-0">Deep-dive into Gold, Silver, and Bronze distributions and average medals earned per athlete across sport categories.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics Banner -->
+    <section class="stat-banner text-center">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-number">18+</div>
+            <div class="small text-uppercase text-light">Olympic Editions</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">60</div>
+            <div class="small text-uppercase text-light">Nations Analysed</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">21+</div>
+            <div class="small text-uppercase text-light">Sports Categories</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">8,000+</div>
+            <div class="small text-uppercase text-light">Athletes Tracked</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Insights Section -->
+    <section id="insights" class="py-5">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <span class="badge-pill">Key Findings</span>
+          <h2 class="fw-bold">Data Insights</h2>
+          <p class="text-muted">Core discoveries from our analysis of Olympic performance across nations, regions, and disciplines.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="insight-card">
+              <h5 class="fw-bold text-primary"><i class="bi bi-trophy me-2"></i>Top Nation Dominance</h5>
+              <p class="text-muted mb-0">The United States and China lead overall medal tallies, maintaining consistent podium finishes across multiple editions.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="insight-card">
+              <h5 class="fw-bold text-primary"><i class="bi bi-house-check me-2"></i>Host Nation Advantage</h5>
+              <p class="text-muted mb-0">Host countries show measurable spikes in total medal counts during home editions due to crowd support and full squad representation.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="insight-card">
+              <h5 class="fw-bold text-primary"><i class="bi bi-speedometer2 me-2"></i>Sport-Specific Efficiency</h5>
+              <p class="text-muted mb-0">Disciplines like Biathlon, Shooting, and Cycling yield higher average medals per athlete compared to large team events.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard 1 Section -->
+    <section id="dashboard1" class="py-5 bg-white">
+      <div class="container py-3">
+        <div class="text-center mb-4">
+          <span class="badge-pill">Interactive View 1</span>
+          <h2 class="fw-bold">Global Sports Performance Analytics Dashboard</h2>
+          <p class="text-muted">Use the Country, Year, and Sport Category filters inside the dashboard to explore medal trends.</p>
+        </div>
+        <div class="tableau-wrapper">
+  
+<div class='tableauPlaceholder' id='viz1796716317717' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Dashboard1' /><param name='tabs' value='yes' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796716317717');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.minHeight='2200px';vizElement.style.maxHeight=(divElement.offsetWidth*1.77)+'px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard 2 Section -->
+    <section id="dashboard2" class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-4">
+          <span class="badge-pill">Interactive View 2</span>
+          <h2 class="fw-bold">Olympic Performance & Regional Efficiency Dashboard</h2>
+          <p class="text-muted">Filter by Region and Host Country to compare regional efficiency and investment impact.</p>
+        </div>
+        <div class="tableau-wrapper">
+        
+<div class='tableauPlaceholder' id='viz1796716382680' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Dashboard2&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Dashboard2' /><param name='tabs' value='yes' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Dashboard2&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796716382680');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.minHeight='2200px';vizElement.style.maxHeight=(divElement.offsetWidth*1.77)+'px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-5 bg-white">
+      <div class="container py-3">
+        <div class="text-center mb-4">
+          <span class="badge-pill">Narrative Walkthrough</span>
+          <h2 class="fw-bold">Global Olympics Performance Story</h2>
+          <p class="text-muted">Navigate through the 5 story scenes above the chart for a step-by-step analytical walkthrough.</p>
+        </div>
+        <div class="tableau-wrapper">
+         <div class='tableauPlaceholder' id='viz1796716415931' style='position: relative'><noscript><a href='#'><img alt=' ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Story1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Story1' /><param name='tabs' value='yes' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;GlobalOlympicSportsPerformanceAnalysis_17966679707990&#47;Story1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /><param name='filter' value='publish=yes' /></object></div>            
+     <script type='text/javascript'>                    var divElement = document.getElementById('viz1796716415931');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script> 
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Project Footer -->
+  <footer class="olympic-footer">
+    <div class="container">
+      <h5 class="text-white fw-bold mb-2">OlympicsAnalytics</h5>
+      <p class="small mb-2">Global Olympic Sports Performance Analysis — Built with Tableau Public & Python Flask</p>
+      <p class="small text-secondary mb-0">Developed by Piyush Nagar</p>
+    </div>
+  </footer>
+
+  <!-- Vendor JS Files -->
+  <script src="static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/assets/js/main.js"></script>
+
+</body>
+</html>
